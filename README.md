@@ -1,27 +1,27 @@
 # Retail Sales & Profitability Analysis
 
-**Goal:** Ek retail business ki sales aur profit ka analysis karke batana ki kahan profit ja raha hai, kahan loss ho raha hai, aur discount ka asar kya hai.
+**Goal:** Analyze retail business sales and profitability to identify profit drivers, loss-making segments, and the impact of discounts on margins.
 
 **Tools:** SQL (SQLite syntax), Python (pandas, matplotlib), Power BI
 
 ## Key Questions
-1. Overall sales, profit aur profit margin kya hai?
-2. Kaunsi sub-categories loss mein hain?
-3. Kaunsa region sabse achha perform kar raha hai?
-4. Discount badhne par profit margin par kya asar padta hai?
-5. Monthly sales aur profit ka trend kya hai?
-6. Top customers kaun hain?
-7. Shipping mode ka margin par kya asar hai?
+1. What are the overall sales, total profit, and profit margin?
+2. Which sub-categories are operating at a loss?
+3. Which region performs the best in terms of profit margins?
+4. How does increasing discount levels affect profit margins?
+5. What is the monthly trend of sales and profit?
+6. Who are the top customers by profit?
+7. What is the impact of shipping modes on margins?
 
 ## Project Structure
 ```
 retail-sales-analysis/
-├── data/                  # superstore.csv yahan rakhein (see data/README.md)
+├── data/                  # Place superstore.csv here (see data/README.md)
 ├── sql/analysis.sql       # 7 named business queries
-├── python/analysis.py     # clean data, run SQL, save results and charts
-├── results/               # query outputs (CSV), auto-generated
+├── python/analysis.py     # Clean data, run SQL, save results and charts
+├── results/               # Query outputs (CSV), auto-generated
 ├── charts/                # PNG charts, auto-generated
-├── powerbi/DAX_measures.md# DAX measures aur dashboard layout
+├── powerbi/DAX_measures.md# DAX measures and dashboard layout
 └── requirements.txt
 ```
 
@@ -32,17 +32,18 @@ python python/analysis.py
 ```
 
 ## Key Findings
-- **Overall:** Total sales 12.64M, profit 1.47M (margin 11.61%), 25,035 orders, 1,590 customers. Detail: results/01_kpi_overview.csv.
-- **Loss-making sub-category:** Tables (Furniture) sales ka 757K hai lekin profit -64,083 (margin -8.46%). Ye sirf ek sub-category hai jo loss mein hai.
-- **Top profit sub-categories:** Copiers (17.13%) aur Phones (12.70%) sabse zyada profit dete hain, lekin Copiers ka margin Paper (24.24%) se kam hai.
-- **Discount impact (sabse important insight):** 0% discount par margin 25.32%, 1-10% par 17.23%, 11-20% par 9.86%, 21-30% par -5.53%, aur 31%+ par -51.27%. Yani 20% se upar discount par business loss mein jaata hai.
-- **Best / worst region:** Canada (26.62%) aur North Asia (19.52%) best margin dete hain; Southeast Asia sirf 2.02% margin deta hai (sales 884K, profit sirf 17.8K).
-- **Ship mode:** Sab ship modes ka margin lagbhag ek jaisa hai (11.37% se 11.75%), isliye ship mode profit ka driver nahi hai.
+- **Overall:** Total sales $12.64M, profit $1.47M (margin 11.61%), 25,035 orders, 1,590 customers. Details in: `results/01_kpi_overview.csv`.
+- **Loss-making sub-category:** Tables (Furniture) generated $757K in sales but a net loss of -$64,083 (-8.46% margin). This is the only sub-category running at a loss.
+- **Top profit sub-categories:** Copiers (17.13%) and Phones (12.70%) generate the highest profits, though Copiers have a lower margin than Paper (24.24%).
+- **Discount impact (Critical insight):** 0% discount yields a 25.32% margin, 1-10% yields 17.23%, 11-20% yields 9.86%, 21-30% yields -5.53%, and 31%+ yields -51.27%. Discounts exceeding 20% severely erode profitability into a net loss.
+- **Best / worst region:** Canada (26.62%) and North Asia (19.52%) deliver the highest margins; Southeast Asia yields only a 2.02% margin ($884K sales, $17.8K profit).
+- **Ship mode:** All shipping modes maintain consistent margins (11.37% to 11.75%), indicating shipping mode is not a primary profit differentiator.
 
 ## Recommendations
-1. Tables sub-category ka pricing aur cost review karein, kyunki is sub-category mein loss hai.
-2. Discount approval threshold set karein: 20% se upar discount ke liye manager approval zaroori ho.
-3. Southeast Asia region mein cost aur pricing check karein, kyunki sales bade hain lekin margin 2% hai.
+1. Review pricing and cost structures for the Tables sub-category to address ongoing losses.
+2. Implement discount approval thresholds: any discount above 20% should require managerial sign-off.
+3. Audit operational costs and pricing in the Southeast Asia region, where high sales volume yields only a 2% margin.
 
 ## Dataset
-Kaggle: "Global Superstore" / "Superstore Sales" (link apne hisaab se daalein)
+Kaggle: "Global Superstore" / "Superstore Sales"
+
